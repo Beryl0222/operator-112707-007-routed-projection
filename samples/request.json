@@ -1,0 +1,251 @@
+{
+  "budget": 2048,
+  "scale": {
+    "budget": 262144,
+    "experts": 8,
+    "samples": 8192,
+    "primary_share": 0.92
+  },
+  "experts": {
+    "A": {
+      "weights": "wa",
+      "capacity": 2,
+      "features": [
+        0,
+        6
+      ],
+      "output": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "B": {
+      "weights": "wb",
+      "capacity": 1,
+      "features": [
+        4,
+        8
+      ],
+      "output": [
+        0,
+        2,
+        4
+      ]
+    },
+    "C": {
+      "weights": "wc",
+      "capacity": 2,
+      "features": [
+        6,
+        9
+      ],
+      "output": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "D": {
+      "weights": "wd",
+      "capacity": 2,
+      "features": [
+        0,
+        9
+      ],
+      "output": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "samples": [
+    {
+      "row": 0,
+      "required": true,
+      "options": [
+        [
+          "ab",
+          9,
+          [
+            [
+              "A",
+              2
+            ],
+            [
+              "B",
+              3
+            ]
+          ]
+        ],
+        [
+          "a",
+          5,
+          [
+            [
+              "A",
+              1
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "row": 1,
+      "required": true,
+      "options": [
+        [
+          "b",
+          6,
+          [
+            [
+              "B",
+              1
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "row": 2,
+      "required": false,
+      "fallback": [
+        "D"
+      ],
+      "options": [
+        [
+          "ac",
+          8,
+          [
+            [
+              "A",
+              1
+            ],
+            [
+              "C",
+              1
+            ]
+          ]
+        ],
+        [
+          "c",
+          4,
+          [
+            [
+              "C",
+              1
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "row": 3,
+      "required": false,
+      "fallback": [
+        "D"
+      ],
+      "options": [
+        [
+          "c",
+          5,
+          [
+            [
+              "C",
+              1
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "row": 4,
+      "required": false,
+      "fallback": [
+        "D"
+      ],
+      "options": [
+        [
+          "abc",
+          10,
+          [
+            [
+              "A",
+              1
+            ],
+            [
+              "B",
+              2
+            ],
+            [
+              "C",
+              3
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "row": 5,
+      "required": false,
+      "fallback": [],
+      "options": [
+        [
+          "a",
+          6,
+          [
+            [
+              "A",
+              1
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "row": 6,
+      "required": false,
+      "fallback": [
+        "D"
+      ],
+      "options": []
+    }
+  ],
+  "events": [
+    {
+      "op": "forward",
+      "batch": "stone"
+    },
+    {
+      "op": "publish",
+      "expert": "A",
+      "weights": "wa2",
+      "version": "new"
+    },
+    {
+      "op": "adjoint",
+      "for_batch": "stone",
+      "request": "g0"
+    },
+    {
+      "op": "release_weight",
+      "expert": "A",
+      "weights": "wa"
+    },
+    {
+      "op": "adjoint",
+      "for_batch": "stone",
+      "request": "g1"
+    },
+    {
+      "op": "forward",
+      "batch": "fresh"
+    }
+  ]
+}
